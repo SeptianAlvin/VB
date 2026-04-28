@@ -1,0 +1,12 @@
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.vbproj.AssemblyReference.cache
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.MainForm.resources
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.Resources.resources
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.vbproj.GenerateResource.cache
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.vbproj.CoreCompileInputs.cache
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.exe.config
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.exe
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.pdb
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.xml
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.exe
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.xml
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.pdb

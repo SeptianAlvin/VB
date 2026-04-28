@@ -1,0 +1,137 @@
+﻿Public Class MainForm
+
+    Private Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.DoubleBuffered = True
+        Cursor.Hide() ' Sembunyikan Kursor ala TV
+
+        SetupTabel()
+        LoadData()
+        TimerUI.Start()
+
+        ' >>> TAMBAHAN UNTUK AUTO SCROLL <<<
+        TimerData.Interval = 3000 ' Waktu scroll setiap 3 detik (3000 ms)
+        TimerData.Start()
+    End Sub
+
+    Private Sub TimerUI_Tick(sender As Object, e As EventArgs) Handles TimerUI.Tick
+        lblJam.Text = DateTime.Now.ToString("dd MMM yyyy - HH:mm:ss")
+
+        lblRunningText.Left -= 5
+        If lblRunningText.Right < 0 Then
+            lblRunningText.Left = Me.ClientSize.Width
+        End If
+    End Sub
+
+    Private Sub SetupTabel()
+        dgvJadwal.Columns.Clear()
+        dgvJadwal.Columns.Add("Jam", "WAKTU")
+        dgvJadwal.Columns.Add("Matkul", "MATA KULIAH")
+        dgvJadwal.Columns.Add("Dosen", "DOSEN PENGAJAR")
+        dgvJadwal.Columns.Add("Ruang", "RUANG")
+        dgvJadwal.Columns.Add("Status", "STATUS")
+        dgvJadwal.BackgroundColor = Color.White
+
+        dgvJadwal.DefaultCellStyle.Font = New Font("Segoe UI", 16)
+        dgvJadwal.ColumnHeadersDefaultCellStyle.Font = New Font("Segoe UI", 14, FontStyle.Bold)
+        dgvJadwal.RowTemplate.Height = 50
+        dgvJadwal.RowHeadersVisible = False
+        dgvJadwal.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+    End Sub
+
+    Private Sub LoadData()
+        dgvJadwal.Rows.Clear()
+
+        ' DATA STATIS ACAK (Simulasi Jadwal Padat di Kampus)
+        ' Format: Waktu, Mata Kuliah, Dosen, Ruangan, Status
+
+        ' --- Sesi Pagi (Sudah Berlalu) ---
+        dgvJadwal.Rows.Add("08:00 - 10:30", "Kalkulus Lanjut", "Bpk. Wijaya, M.Si", "Ruang Teori A", "Selesai")
+        dgvJadwal.Rows.Add("08:00 - 10:30", "Dasar Sistem Informasi", "Ibu Linda, S.Kom", "Ruang Teori B", "Selesai")
+
+        ' --- Sesi Siang (Sedang Berjalan) ---
+        dgvJadwal.Rows.Add("10:30 - 13:00", "Keamanan Jaringan", "Ibu Rina, M.Kom", "Ruang Teori A", "Mulai")
+        dgvJadwal.Rows.Add("10:30 - 13:00", "Pemrograman Visual .NET", "Bpk. Andi, M.T", "Lab Komputer 1", "Mulai")
+        dgvJadwal.Rows.Add("10:30 - 13:00", "Basis Data Relasional", "Ibu Sari, S.Kom", "Lab Komputer 2", "Mulai")
+        dgvJadwal.Rows.Add("10:30 - 13:00", "Pendidikan Kewarganegaraan", "Bpk. Dwi, M.H", "Ruang Teori C", "Mulai")
+
+        ' --- Sesi Sore (Mendatang & Batal) ---
+        dgvJadwal.Rows.Add("13:00 - 15:30", "Web Framework (Laravel)", "Bpk. Hendra, M.Kom", "Lab Komputer 2", "Terjadwal")
+        dgvJadwal.Rows.Add("13:00 - 15:30", "Sistem Operasi", "Bpk. Edwin, M.T", "Ruang Teori A", "Batal")
+        dgvJadwal.Rows.Add("13:00 - 15:30", "Desain Antarmuka (UI/UX)", "Ibu Clara, S.Sn", "Lab Animasi", "Terjadwal")
+
+        ' --- Sesi Malam (Mendatang & Batal) ---
+        dgvJadwal.Rows.Add("15:30 - 18:00", "Rekayasa Perangkat Lunak", "Ibu Siti, M.Kom", "Ruang Teori B", "Terjadwal")
+        dgvJadwal.Rows.Add("15:30 - 18:00", "Kecerdasan Buatan (AI)", "Bpk. Alexander, M.Cs", "Lab Komputer 3", "Terjadwal")
+        dgvJadwal.Rows.Add("18:00 - 20:30", "Algoritma & Struktur Data", "Bpk. Budi, M.Kom", "Ruang Teori A", "Terjadwal")
+        dgvJadwal.Rows.Add("18:00 - 20:30", "Manajemen Proyek IT", "Tim Dosen FTI", "Ruang Rapat 1", "Batal")
+        dgvJadwal.Rows.Add("20:00 - 22:30", "Kapita Selekta Informatika", "Dosen Tamu", "Auditorium", "Terjadwal")
+
+        ' Hilangkan blok biru seleksi saat data baru dimuat
+        dgvJadwal.ClearSelection()
+    End Sub
+
+    Private Sub dgvJadwal_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvJadwal.CellFormatting
+        If e.RowIndex >= 0 Then
+            Dim statusValue As String = dgvJadwal.Rows(e.RowIndex).Cells("Status").Value.ToString()
+            Dim row As DataGridViewRow = dgvJadwal.Rows(e.RowIndex)
+
+            ' LOGIKA IDE #1 & #5 CHATGPT (Simple, No Advance Code)
+            Select Case statusValue
+                Case "Mulai"
+                    row.DefaultCellStyle.BackColor = Color.LightGreen
+                    row.DefaultCellStyle.ForeColor = Color.DarkGreen
+
+                    ' Tambahkan Ikon ▶ khusus di kolom Matkul
+                    If dgvJadwal.Columns(e.ColumnIndex).Name = "Matkul" Then
+                        If Not e.Value.ToString().StartsWith("▶") Then
+                            e.Value = "▶  " & e.Value.ToString()
+                        End If
+                    End If
+
+                Case "Batal"
+                    row.DefaultCellStyle.BackColor = Color.LightPink
+                    row.DefaultCellStyle.ForeColor = Color.DarkRed
+                Case "Terjadwal"
+                    row.DefaultCellStyle.BackColor = Color.LightYellow
+                    row.DefaultCellStyle.ForeColor = Color.DarkGoldenrod
+            End Select
+        End If
+    End Sub
+
+    ' MENCEGAH BUG WARNA BIRU SAAT DIKLIK
+    Private Sub dgvJadwal_SelectionChanged(sender As Object, e As EventArgs) Handles dgvJadwal.SelectionChanged
+        dgvJadwal.ClearSelection()
+    End Sub
+
+    ' TOMBOL ESC UNTUK KELUAR
+    Private Sub MainForm_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.KeyCode = Keys.Escape Then
+            Cursor.Show() ' Munculkan kursor lagi
+            Dim keluar As DialogResult = MessageBox.Show("Tutup Sistem TV?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
+            If keluar = DialogResult.Yes Then
+                Me.Close()
+            Else
+                Cursor.Hide()
+            End If
+        End If
+    End Sub
+    ' INOVASI: AUTO SCROLL TABEL (Berjalan setiap 3 detik)
+    Private Sub TimerData_Tick(sender As Object, e As EventArgs) Handles TimerData.Tick
+        ' Pastikan tabel ada isinya agar tidak error
+        If dgvJadwal.Rows.Count > 0 Then
+
+            Dim barisTeratas SaatIni As Integer = dgvJadwal.FirstDisplayedScrollingRowIndex
+            Dim jumlahBarisTerlihat As Integer = dgvJadwal.DisplayedRowCount(True)
+
+            ' Jika baris teratas ditambah jumlah yang terlihat sudah menutupi total baris (mentok bawah)
+            If barisTeratas SaatIni + jumlahBarisTerlihat >= dgvJadwal.Rows.Count Then
+                ' Reset kembali ke paling atas
+                dgvJadwal.FirstDisplayedScrollingRowIndex = 0
+            Else
+                ' Jika belum mentok, turunkan 1 baris
+                dgvJadwal.FirstDisplayedScrollingRowIndex = barisTeratas SaatIni + 1
+            End If
+
+        End If
+    End Sub
+End Class
