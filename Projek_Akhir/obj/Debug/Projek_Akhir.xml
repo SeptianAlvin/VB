@@ -22,5 +22,235 @@ Projek_Akhir
   resource lookups using this strongly typed resource class.
 </summary>
 </member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_DosenDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_HariDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_MatkulDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_RuangDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Tabel_JadwalDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_DosenRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_HariRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_MatkulRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_RuangRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Tabel_JadwalRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_DosenRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_HariRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_MatkulRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Master_RuangRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet.Tabel_JadwalRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.Master_DosenTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.Master_HariTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.Master_MatkulTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.Master_RuangTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.Tabel_JadwalTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager">
+<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.UpdateUpdatedRows(Projek_Akhir.DB_SIAKAD_IKADODataSet,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Update rows in top-down order.
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.UpdateInsertedRows(Projek_Akhir.DB_SIAKAD_IKADODataSet,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Insert rows in top-down order.
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.UpdateDeletedRows(Projek_Akhir.DB_SIAKAD_IKADODataSet,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Delete rows in bottom-up order.
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.UpdateAll(Projek_Akhir.DB_SIAKAD_IKADODataSet)">
+<summary>
+Update all changes to the dataset.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.UpdateOrderOption">
+<summary>
+Update Order Option
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSetTableAdapters.TableAdapterManager.SelfReferenceComparer">
+<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1">
+<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1.VW_Kelola_Jadwal_AdminDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TVDataTable">
+<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1.VW_Kelola_Jadwal_AdminRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TVRow">
+<summary>
+Represents strongly named DataRow class.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1.VW_Kelola_Jadwal_AdminRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TVRowChangeEvent">
+<summary>
+Row event argument class
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.VW_Kelola_Jadwal_AdminTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.VW_Tampil_Jadwal_TVTableAdapter">
+<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager">
+<summary>
+TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.UpdateUpdatedRows(Projek_Akhir.DB_SIAKAD_IKADODataSet1,System.Collections.Generic.List{System.Data.DataRow},System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Update rows in top-down order.
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.UpdateInsertedRows(Projek_Akhir.DB_SIAKAD_IKADODataSet1,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Insert rows in top-down order.
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.UpdateDeletedRows(Projek_Akhir.DB_SIAKAD_IKADODataSet1,System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Delete rows in bottom-up order.
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.GetRealUpdatedRows(System.Data.DataRow[],System.Collections.Generic.List{System.Data.DataRow})">
+<summary>
+Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
+</summary>
+</member>
+<member name="M:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.UpdateAll(Projek_Akhir.DB_SIAKAD_IKADODataSet1)">
+<summary>
+Update all changes to the dataset.
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.UpdateOrderOption">
+<summary>
+Update Order Option
+</summary>
+</member>
+<member name="T:Projek_Akhir.DB_SIAKAD_IKADODataSet1TableAdapters.TableAdapterManager.SelfReferenceComparer">
+<summary>
+Used to sort self-referenced table's rows
+</summary>
+</member>
 </members>
 </doc>

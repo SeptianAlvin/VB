@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DB_SIAKAD_IKADODataSet1" targetNamespace="http://tempuri.org/DB_SIAKAD_IKADODataSet1.xsd" xmlns:mstns="http://tempuri.org/DB_SIAKAD_IKADODataSet1.xsd" xmlns="http://tempuri.org/DB_SIAKAD_IKADODataSet1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="DB_SIAKAD_IKADOConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="DB_SIAKAD_IKADOConnectionString (MySettings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.Projek_Akhir.My.MySettings.GlobalReference.Default.DB_SIAKAD_IKADOConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VW_Kelola_Jadwal_AdminTableAdapter" GeneratorDataComponentClassName="VW_Kelola_Jadwal_AdminTableAdapter" Name="VW_Kelola_Jadwal_Admin" UserDataComponentName="VW_Kelola_Jadwal_AdminTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="DB_SIAKAD_IKADOConnectionString (MySettings)" DbObjectName="DB_SIAKAD_IKADO.dbo.VW_Kelola_Jadwal_Admin" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT ID_Jadwal, Hari, Jam_Mulai, Jam_Selesai, Matkul, Dosen, Ruang, Status FROM dbo.VW_Kelola_Jadwal_Admin</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID_Jadwal" DataSetColumn="ID_Jadwal" />
+              <Mapping SourceColumn="Hari" DataSetColumn="Hari" />
+              <Mapping SourceColumn="Jam_Mulai" DataSetColumn="Jam_Mulai" />
+              <Mapping SourceColumn="Jam_Selesai" DataSetColumn="Jam_Selesai" />
+              <Mapping SourceColumn="Matkul" DataSetColumn="Matkul" />
+              <Mapping SourceColumn="Dosen" DataSetColumn="Dosen" />
+              <Mapping SourceColumn="Ruang" DataSetColumn="Ruang" />
+              <Mapping SourceColumn="Status" DataSetColumn="Status" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VW_Tampil_Jadwal_TVTableAdapter" GeneratorDataComponentClassName="VW_Tampil_Jadwal_TVTableAdapter" Name="VW_Tampil_Jadwal_TV" UserDataComponentName="VW_Tampil_Jadwal_TVTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="DB_SIAKAD_IKADOConnectionString (MySettings)" DbObjectName="DB_SIAKAD_IKADO.dbo.VW_Tampil_Jadwal_TV" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT Hari, Jam, Matkul, Dosen, Ruang, Status FROM dbo.VW_Tampil_Jadwal_TV</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Hari" DataSetColumn="Hari" />
+              <Mapping SourceColumn="Jam" DataSetColumn="Jam" />
+              <Mapping SourceColumn="Matkul" DataSetColumn="Matkul" />
+              <Mapping SourceColumn="Dosen" DataSetColumn="Dosen" />
+              <Mapping SourceColumn="Ruang" DataSetColumn="Ruang" />
+              <Mapping SourceColumn="Status" DataSetColumn="Status" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DB_SIAKAD_IKADODataSet1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="DB_SIAKAD_IKADODataSet1" msprop:Generator_DataSetName="DB_SIAKAD_IKADODataSet1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="VW_Kelola_Jadwal_Admin" msprop:Generator_RowEvHandlerName="VW_Kelola_Jadwal_AdminRowChangeEventHandler" msprop:Generator_RowDeletedName="VW_Kelola_Jadwal_AdminRowDeleted" msprop:Generator_RowDeletingName="VW_Kelola_Jadwal_AdminRowDeleting" msprop:Generator_RowEvArgName="VW_Kelola_Jadwal_AdminRowChangeEvent" msprop:Generator_TablePropName="VW_Kelola_Jadwal_Admin" msprop:Generator_RowChangedName="VW_Kelola_Jadwal_AdminRowChanged" msprop:Generator_RowChangingName="VW_Kelola_Jadwal_AdminRowChanging" msprop:Generator_TableClassName="VW_Kelola_Jadwal_AdminDataTable" msprop:Generator_RowClassName="VW_Kelola_Jadwal_AdminRow" msprop:Generator_TableVarName="tableVW_Kelola_Jadwal_Admin" msprop:Generator_UserTableName="VW_Kelola_Jadwal_Admin">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID_Jadwal" msprop:Generator_ColumnPropNameInRow="ID_Jadwal" msprop:Generator_ColumnPropNameInTable="ID_JadwalColumn" msprop:Generator_ColumnVarNameInTable="columnID_Jadwal" msprop:Generator_UserColumnName="ID_Jadwal" type="xs:int" />
+              <xs:element name="Hari" msprop:Generator_ColumnPropNameInRow="Hari" msprop:Generator_ColumnPropNameInTable="HariColumn" msprop:Generator_ColumnVarNameInTable="columnHari" msprop:Generator_UserColumnName="Hari">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Jam_Mulai" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Jam_Mulai" msprop:Generator_ColumnPropNameInTable="Jam_MulaiColumn" msprop:Generator_ColumnVarNameInTable="columnJam_Mulai" msprop:Generator_UserColumnName="Jam_Mulai" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Jam_Selesai" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Jam_Selesai" msprop:Generator_ColumnPropNameInTable="Jam_SelesaiColumn" msprop:Generator_ColumnVarNameInTable="columnJam_Selesai" msprop:Generator_UserColumnName="Jam_Selesai" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Matkul" msprop:Generator_ColumnPropNameInRow="Matkul" msprop:Generator_ColumnPropNameInTable="MatkulColumn" msprop:Generator_ColumnVarNameInTable="columnMatkul" msprop:Generator_UserColumnName="Matkul">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Dosen" msprop:Generator_ColumnPropNameInRow="Dosen" msprop:Generator_ColumnPropNameInTable="DosenColumn" msprop:Generator_ColumnVarNameInTable="columnDosen" msprop:Generator_UserColumnName="Dosen">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Ruang" msprop:Generator_ColumnPropNameInRow="Ruang" msprop:Generator_ColumnPropNameInTable="RuangColumn" msprop:Generator_ColumnVarNameInTable="columnRuang" msprop:Generator_UserColumnName="Ruang">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Status" msprop:Generator_ColumnPropNameInRow="Status" msprop:Generator_ColumnPropNameInTable="StatusColumn" msprop:Generator_ColumnVarNameInTable="columnStatus" msprop:Generator_UserColumnName="Status">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VW_Tampil_Jadwal_TV" msprop:Generator_RowEvHandlerName="VW_Tampil_Jadwal_TVRowChangeEventHandler" msprop:Generator_RowDeletedName="VW_Tampil_Jadwal_TVRowDeleted" msprop:Generator_RowDeletingName="VW_Tampil_Jadwal_TVRowDeleting" msprop:Generator_RowEvArgName="VW_Tampil_Jadwal_TVRowChangeEvent" msprop:Generator_TablePropName="VW_Tampil_Jadwal_TV" msprop:Generator_RowChangedName="VW_Tampil_Jadwal_TVRowChanged" msprop:Generator_RowChangingName="VW_Tampil_Jadwal_TVRowChanging" msprop:Generator_TableClassName="VW_Tampil_Jadwal_TVDataTable" msprop:Generator_RowClassName="VW_Tampil_Jadwal_TVRow" msprop:Generator_TableVarName="tableVW_Tampil_Jadwal_TV" msprop:Generator_UserTableName="VW_Tampil_Jadwal_TV">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Hari" msprop:Generator_ColumnPropNameInRow="Hari" msprop:Generator_ColumnPropNameInTable="HariColumn" msprop:Generator_ColumnVarNameInTable="columnHari" msprop:Generator_UserColumnName="Hari">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Jam" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Jam" msprop:Generator_ColumnPropNameInTable="JamColumn" msprop:Generator_ColumnVarNameInTable="columnJam" msprop:Generator_UserColumnName="Jam" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="13" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Matkul" msprop:Generator_ColumnPropNameInRow="Matkul" msprop:Generator_ColumnPropNameInTable="MatkulColumn" msprop:Generator_ColumnVarNameInTable="columnMatkul" msprop:Generator_UserColumnName="Matkul">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Dosen" msprop:Generator_ColumnPropNameInRow="Dosen" msprop:Generator_ColumnPropNameInTable="DosenColumn" msprop:Generator_ColumnVarNameInTable="columnDosen" msprop:Generator_UserColumnName="Dosen">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Ruang" msprop:Generator_ColumnPropNameInRow="Ruang" msprop:Generator_ColumnPropNameInTable="RuangColumn" msprop:Generator_ColumnVarNameInTable="columnRuang" msprop:Generator_UserColumnName="Ruang">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Status" msprop:Generator_ColumnPropNameInRow="Status" msprop:Generator_ColumnPropNameInTable="StatusColumn" msprop:Generator_ColumnVarNameInTable="columnStatus" msprop:Generator_UserColumnName="Status">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:VW_Kelola_Jadwal_Admin" />
+      <xs:field xpath="mstns:ID_Jadwal" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

@@ -10,3 +10,17 @@ C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_A
 C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.exe
 C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.xml
 C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.pdb
+C:\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.AdminForm.resources
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.exe.config
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.exe
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.pdb
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\bin\Debug\Projek_Akhir.xml
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.vbproj.AssemblyReference.cache
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.AdminForm.resources
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.MainForm.resources
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.Resources.resources
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.vbproj.GenerateResource.cache
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.vbproj.CoreCompileInputs.cache
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.exe
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.xml
+C:\Users\Septian\OneDrive\KULIAHHHHHHHHHHHHHHHHHHHHH\Semester 4\Visual Programing\Projek_Akhir\Projek_Akhir\obj\Debug\Projek_Akhir.pdb

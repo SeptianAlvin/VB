@@ -1,47 +1,75 @@
 ﻿Public Class MainForm
 
-    ' 1. DEKLARASI WADAH DATA
-    Public Shared DT_Jadwal As New DataTable()
+    ' 1. DEKLARASI MESIN AUTO SCROLL & SINKRONISASI
     Private WithEvents TimerScroll As New Timer()
+    Private WithEvents TimerRefreshDB As New Timer()
+    Public Shared DT_Jadwal As New DataTable()
 
-    ' 2. KETIKA APLIKASI DIBUKA
-    Private Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.DoubleBuffered = True
-        Cursor.Hide() ' Sembunyikan panah mouse
+    ' Sub Fungsi Khusus untuk memuat & menyegarkan data langsung dari SQL Server View
+    Public Sub LoadDataDariDatabase()
+        Try
+            ' 1. Tarik semua data jadwal dari SQL Server
+            Me.VW_Tampil_Jadwal_TVTableAdapter.Fill(Me.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TV)
 
-        SetupTabelStyle()
+            ' 2. Deteksi otomatis hari ini dalam Bahasa Indonesia
+            Dim hariIni As String = DateTime.Now.ToString("dddd", New Globalization.CultureInfo("id-ID"))
 
-        ' Buat kolom & Data awal jika masih kosong
-        If DT_Jadwal.Columns.Count = 0 Then
-            DT_Jadwal.Columns.Add("Jam")
-            DT_Jadwal.Columns.Add("Matkul")
-            DT_Jadwal.Columns.Add("Dosen")
-            DT_Jadwal.Columns.Add("Ruang")
-            DT_Jadwal.Columns.Add("Status")
+            ' 3. FILTERING & SORTING: Filter hari ini, dan urutkan berdasarkan Jam secara Ascending (terkecil ke terbesar)
+            Me.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TV.DefaultView.RowFilter = "Hari = '" & hariIni & "'"
+            Me.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TV.DefaultView.Sort = "Jam ASC"
 
-            DT_Jadwal.Rows.Add("08:00 - 10:30", "Arsitektur Komputer", "Bpk. Gunawan", "Ruang B", "Selesai")
-            DT_Jadwal.Rows.Add("08:00 - 10:30", "Pemrograman Web", "Ibu Melani", "Lab Kom 1", "Selesai")
-            DT_Jadwal.Rows.Add("10:30 - 13:00", "Basis Data Lanjut", "Bpk. Satria", "Lab Kom 2", "Mulai")
-            DT_Jadwal.Rows.Add("10:30 - 13:00", "Jaringan Komputer", "Ibu Diana", "Ruang A", "Mulai")
-            DT_Jadwal.Rows.Add("10:30 - 13:00", "Etika Profesi IT", "Bpk. Lukman", "Ruang C", "Mulai")
-            DT_Jadwal.Rows.Add("13:00 - 15:30", "Kecerdasan Buatan", "Bpk. Surya", "Lab Kom 3", "Terjadwal")
-            DT_Jadwal.Rows.Add("13:00 - 15:30", "Sistem Operasi", "Ibu Sari", "Ruang B", "Batal")
-            DT_Jadwal.Rows.Add("13:00 - 15:30", "Kewirausahaan IT", "Bpk. Septian", "Ruang D", "Terjadwal")
-            DT_Jadwal.Rows.Add("15:30 - 18:00", "Rekayasa Perangkat Lunak", "Ibu Amelia", "Ruang A", "Terjadwal")
-            DT_Jadwal.Rows.Add("15:30 - 18:00", "Grafika Komputer", "Bpk. Rizky", "Lab Animasi", "Terjadwal")
-            DT_Jadwal.Rows.Add("18:00 - 20:30", "Pemrograman Mobile", "Bpk. Anton", "Lab Kom 1", "Terjadwal")
-            DT_Jadwal.Rows.Add("18:00 - 20:30", "Cloud Computing", "Ibu Maria", "Lab Kom 4", "Batal")
-        End If
+            ' 4. KECERDASAN OTOMATIS: Ubah status menjadi "Selesai" jika jam saat ini sudah melebihi jam selesai kelas
+            Dim waktuSekarang As TimeSpan = DateTime.Now.TimeOfDay
 
-        ' Hubungkan data ke tabel
-        dgvJadwal.DataSource = DT_Jadwal
+            For Each rowView As DataRowView In Me.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TV.DefaultView
+                Dim teksJam As String = rowView("Jam").ToString() ' Contoh: "08:00 - 10:30"
 
-        TimerUI.Start()
-        TimerScroll.Interval = 2000 ' Scroll tiap 2 detik
-        TimerScroll.Start()
+                ' Pisahkan teks untuk mengambil jam selesai di sebelah kanan tanda "-"
+                If teksJam.Contains("-") Then
+                    Dim teksJamSelesai As String = teksJam.Split("-"c)(1).Trim() & ":00" ' Menjadi "10:30:00"
+                    Dim jamSelesai As TimeSpan
+
+                    ' Ubah teks menjadi format Waktu dan bandingkan dengan waktu sekarang
+                    If TimeSpan.TryParse(teksJamSelesai, jamSelesai) Then
+                        If waktuSekarang >= jamSelesai Then
+                            rowView("Status") = "Selesai"
+                        End If
+                    End If
+                End If
+            Next
+
+            ' 5. Hubungkan DataGridView TV ke data yang sudah disaring, diurutkan, dan diproses statusnya
+            dgvJadwal.DataSource = Me.DB_SIAKAD_IKADODataSet1.VW_Tampil_Jadwal_TV
+
+            ' 6. HIDE KOLOM: Sembunyikan kolom pertama (Index 0 = Hari) agar layar lebih lega
+            If dgvJadwal.Columns.Count > 0 Then
+                dgvJadwal.Columns(0).Visible = False
+            End If
+        Catch ex As Exception
+            ' Mengantisipasi agar aplikasi tidak crash jika koneksi jaringan ke server terputus sementara
+        End Try
     End Sub
 
-    ' 3. DESAIN TABEL
+    ' 2. KETIKA APLIKASI PERTAMA KALI DIBUKA
+    Private Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.DoubleBuffered = True
+        Cursor.Hide()
+
+        SetupTabelStyle()
+        LoadDataDariDatabase()
+
+        TimerUI.Start()
+
+        ' Timer khusus gulir layar (Tiap 3 detik)
+        TimerScroll.Interval = 3000
+        TimerScroll.Start()
+
+        ' Timer khusus cek jadwal baru dari Admin ke Database (Tiap 60 detik / 1 menit)
+        TimerRefreshDB.Interval = 60000
+        TimerRefreshDB.Start()
+    End Sub
+
+    ' 3. DESAIN TABEL TV
     Private Sub SetupTabelStyle()
         dgvJadwal.DefaultCellStyle.Font = New Font("Segoe UI", 16)
         dgvJadwal.ColumnHeadersDefaultCellStyle.Font = New Font("Segoe UI", 14, FontStyle.Bold)
@@ -51,49 +79,77 @@
         dgvJadwal.BackgroundColor = Color.White
     End Sub
 
-    ' 4. JAM & TEKS BERJALAN
+    ' 4. LOGIKA JAM & TEKS BERJALAN
     Private Sub TimerUI_Tick(sender As Object, e As EventArgs) Handles TimerUI.Tick
-        lblJam.Text = DateTime.Now.ToString("dd MMM yyyy - HH:mm:ss")
+        lblJam.Text = DateTime.Now.ToString("dddd, dd MMM yyyy - HH:mm:ss", New Globalization.CultureInfo("id-ID"))
 
         lblRunningText.Left -= 5
         If lblRunningText.Right < 0 Then lblRunningText.Left = Me.ClientSize.Width
     End Sub
 
-    ' 5. AUTO SCROLL (LOGIKA "MENTOK TEMBOK" - DIJAMIN TAMPIL SEMUA)
+    ' ===============================================================
+    ' A. LOGIKA SCROLL MENTOK TEMBOK (ANTI BLING-BLING)
+    ' ===============================================================
     Private Sub TimerScroll_Tick(sender As Object, e As EventArgs) Handles TimerScroll.Tick
-        dgvJadwal.Refresh()
+        If dgvJadwal.Rows.Count = 0 Then Return
 
-        If dgvJadwal.Rows.Count > 0 Then
-            ' Catat posisi paling atas saat ini
-            Dim atasLama As Integer = dgvJadwal.FirstDisplayedScrollingRowIndex
+        Dim totalBaris As Integer = dgvJadwal.Rows.Count
+        ' Menghitung berapa baris yang sanggup ditampilkan TV secara fisik
+        Dim barisTerlihat As Integer = dgvJadwal.DisplayedRowCount(False)
 
-            ' Coba paksa turun 1 baris
-            If atasLama + 1 < dgvJadwal.Rows.Count Then
-                dgvJadwal.FirstDisplayedScrollingRowIndex = atasLama + 1
-            End If
+        ' CEGAH KEDIP: Jika semua jadwal sudah muat di 1 layar TV, batalkan animasi scroll!
+        If barisTerlihat >= totalBaris Then Return
 
-            ' Jika setelah dipaksa turun posisinya TIDAK BERUBAH (Berarti mentok bawah)
-            If dgvJadwal.FirstDisplayedScrollingRowIndex = atasLama Then
-                ' Baru kita kembalikan ke paling atas
-                dgvJadwal.FirstDisplayedScrollingRowIndex = 0
-            End If
+        ' Logika scroll
+        Dim atasLama As Integer = dgvJadwal.FirstDisplayedScrollingRowIndex
 
-            dgvJadwal.ClearSelection()
+        ' Jika posisi atas + jumlah baris di layar sudah mencapai total baris (Tembok Bawah)
+        If atasLama + barisTerlihat >= totalBaris Then
+            dgvJadwal.FirstDisplayedScrollingRowIndex = 0 ' Kembali ke atas
+        Else
+            dgvJadwal.FirstDisplayedScrollingRowIndex = atasLama + 1 ' Turun 1 baris
         End If
+
+        dgvJadwal.ClearSelection()
     End Sub
 
-    ' 6. WARNA TABEL & IKON
+    ' ===============================================================
+    ' B. LOGIKA SINKRONISASI DATABASE LATAR BELAKANG (SILENT REFRESH)
+    ' ===============================================================
+    Private Sub TimerRefreshDB_Tick(sender As Object, e As EventArgs) Handles TimerRefreshDB.Tick
+        ' 1. Ingat posisi scroll TV saat ini agar penonton tidak kaget
+        Dim posisiScrollSaatIni As Integer = 0
+        If dgvJadwal.Rows.Count > 0 Then
+            posisiScrollSaatIni = dgvJadwal.FirstDisplayedScrollingRowIndex
+        End If
+
+        ' 2. Tarik data terbaru dari SQL Server (Tanpa mengganggu layar)
+        LoadDataDariDatabase()
+
+        ' 3. Kembalikan tabel ke posisi scroll semula dengan mulus
+        If dgvJadwal.Rows.Count > 0 AndAlso posisiScrollSaatIni < dgvJadwal.Rows.Count Then
+            dgvJadwal.FirstDisplayedScrollingRowIndex = posisiScrollSaatIni
+        End If
+
+        dgvJadwal.ClearSelection()
+    End Sub
+
+    ' 5. LOGIKA PEWARNAAN TABEL
     Private Sub dgvJadwal_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles dgvJadwal.CellFormatting
-        If e.RowIndex >= 0 Then
+        ' Cegah error jika tabel belum selesai dimuat
+        If e.RowIndex >= 0 AndAlso dgvJadwal.Rows.Count > 0 Then
             Dim row As DataGridViewRow = dgvJadwal.Rows(e.RowIndex)
-            Dim statusValue As String = If(row.Cells("Status").Value IsNot Nothing, row.Cells("Status").Value.ToString(), "")
+
+            ' Gunakan Index ke-5 untuk mengambil nilai dari kolom Status
+            Dim statusValue As String = If(row.Cells(5).Value IsNot Nothing, row.Cells(5).Value.ToString(), "")
 
             Select Case statusValue
                 Case "Mulai"
                     row.DefaultCellStyle.BackColor = Color.LightGreen
                     row.DefaultCellStyle.ForeColor = Color.DarkGreen
 
-                    If dgvJadwal.Columns(e.ColumnIndex).Name = "Matkul" AndAlso e.Value IsNot Nothing Then
+                    ' Gunakan Index ke-2 untuk menambahkan ikon panah pada kolom Matkul
+                    If e.ColumnIndex = 2 AndAlso e.Value IsNot Nothing Then
                         If Not e.Value.ToString().StartsWith("▶") Then e.Value = "▶  " & e.Value.ToString()
                     End If
 
@@ -103,16 +159,19 @@
                 Case "Terjadwal"
                     row.DefaultCellStyle.BackColor = Color.LightYellow
                     row.DefaultCellStyle.ForeColor = Color.DarkGoldenrod
+                Case "Selesai"
+                    ' Memberikan warna abu-abu samar untuk kelas yang sudah selesai
+                    row.DefaultCellStyle.BackColor = Color.WhiteSmoke
+                    row.DefaultCellStyle.ForeColor = Color.DarkGray
             End Select
         End If
     End Sub
 
-    ' 7. ANTI SELEKSI BIRU
     Private Sub dgvJadwal_SelectionChanged(sender As Object, e As EventArgs) Handles dgvJadwal.SelectionChanged
         dgvJadwal.ClearSelection()
     End Sub
 
-    ' 8. SHORTCUT ESC & F12
+    ' 6. SHORTCUT KEYBOARD
     Private Sub MainForm_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         If e.KeyCode = Keys.Escape Then
             Cursor.Show()
@@ -127,9 +186,9 @@
             Cursor.Show()
             If LoginForm.ShowDialog() = DialogResult.OK Then
                 AdminForm.ShowDialog()
+                LoadDataDariDatabase()
             End If
             Cursor.Hide()
         End If
     End Sub
-
 End Class
